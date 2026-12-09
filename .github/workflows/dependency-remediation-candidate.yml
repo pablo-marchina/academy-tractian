@@ -23,6 +23,9 @@ jobs:
         working-directory: frontend
         run: |
           npm pkg set devDependencies.vite=8.4.2 devDependencies.vitest=4.1.12 overrides.source-map-js=1.3.0
+          # Candidate only: regenerate after two Arborist errors on the existing lock.
+          cp package-lock.json "$RUNNER_TEMP/original-package-lock.json"
+          rm package-lock.json
           npm install --package-lock-only --ignore-scripts --no-audit
       - name: Audit and validate candidate
         working-directory: frontend
