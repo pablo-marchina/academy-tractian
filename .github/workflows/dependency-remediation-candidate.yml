@@ -1,0 +1,42 @@
+name: Dependency remediation candidate
+on:
+  push:
+    branches: [docs/recruitment-portfolio-v1]
+    paths:
+      - '.github/workflows/dependency-remediation-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/docs/recruitment-portfolio-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve explicitly reviewed dependency updates
+        working-directory: frontend
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact vite@8.4.2 vitest@4.1.12
+          npm audit fix --package-lock-only --ignore-scripts
+      - name: Audit and validate candidate
+        working-directory: frontend
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npm run typecheck && npm run test && npm run build
+      - name: Preserve candidate for review (does not commit)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-remediation-candidate
+          path: |
+            frontend/package.json
+            frontend/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
