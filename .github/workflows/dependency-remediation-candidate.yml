@@ -22,8 +22,8 @@ jobs:
       - name: Resolve explicitly reviewed dependency updates
         working-directory: frontend
         run: |
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact vite@8.4.2 vitest@4.1.12
-          npm audit fix --package-lock-only --ignore-scripts
+          npm pkg set devDependencies.vite=8.4.2 devDependencies.vitest=4.1.12 overrides.source-map-js=1.3.0
+          npm install --package-lock-only --ignore-scripts --no-audit
       - name: Audit and validate candidate
         working-directory: frontend
         run: |
