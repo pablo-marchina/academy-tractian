@@ -8,6 +8,21 @@ Industrial AI assistant designed around typed equipment-data integrations, evide
 
 **Start here:** [getting started](docs/GETTING-STARTED.md) · [current project status](docs/ACTIVE-PROJECT-STATUS.md).
 
+## Industrial agent: evidence and execution boundaries
+
+```mermaid
+flowchart LR
+ A[Authenticated equipment question] --> B[Tenant-scoped controller]
+ B --> C[Typed TRACTIAN read tools]
+ C --> D[Persisted evidence and evaluation]
+ D --> E[Safe terminal response]
+```
+
+The documented Release 0 contract exposes 13 read operations and represents five action operations as proposals only. A proposal is not an externally executed action. The source record distinguishes application hosting, repository identity and live provider evaluation.
+
+[Getting started](docs/GETTING-STARTED.md) · [Current state](docs/ACTIVE-PROJECT-STATUS.md) · [Technical case study](https://pablo-marchina.github.io/case-studies.html#tractian). A hosted URL is not a guarantee of independent operational availability.
+
+
 ---
 
 # Academy × TRACTIAN
