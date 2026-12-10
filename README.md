@@ -1,3 +1,30 @@
+# Industrial AI Agent & Evaluation — TRACTIAN Case
+
+Industrial AI assistant designed around typed equipment-data integrations, evidence-grounded responses and evaluation. Developed in the Inteli Academy case context.
+
+**Engineering focus:** multi-tenant isolation, typed tools, evidence quality, controlled agent behavior, durable execution and evaluation; FastAPI/React and PostgreSQL are documented in the repository.
+
+**Status:** the original README records a hosted Release 0 with a provisional model provider. See the current status document for deployment identity and limitations; this overview does not certify current availability or enable external actions.
+
+**Start here:** [getting started](docs/GETTING-STARTED.md) · [current project status](docs/ACTIVE-PROJECT-STATUS.md).
+
+## Industrial agent: evidence and execution boundaries
+
+```mermaid
+flowchart LR
+ A[Authenticated equipment question] --> B[Tenant-scoped controller]
+ B --> C[Typed TRACTIAN read tools]
+ C --> D[Persisted evidence and evaluation]
+ D --> E[Safe terminal response]
+```
+
+The documented Release 0 contract exposes 13 read operations and represents five action operations as proposals only. A proposal is not an externally executed action. The source record distinguishes application hosting, repository identity and live provider evaluation.
+
+[Getting started](docs/GETTING-STARTED.md) · [Current state](docs/ACTIVE-PROJECT-STATUS.md) · [Technical case study](https://pablo-marchina.github.io/case-studies.html#tractian). A hosted URL is not a guarantee of independent operational availability.
+
+
+---
+
 # Academy × TRACTIAN
 
 Production-oriented **Industrial Agent + Evaluation** product built around the supplied TRACTIAN API.
